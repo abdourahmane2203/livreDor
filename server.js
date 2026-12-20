@@ -5,6 +5,9 @@ let app = express()
 let bodyParser = require('body-parser')
 
 let session = require('express-session')
+if (!process.env.SESSION_SECRET) {
+  throw new Error('La variable SESSION_SECRET doit être définie')
+}
 // Moteur de template
 app.set('view engine', 'ejs')
 /* -----------------------------------Middleware ------------------------------------------------------*/
@@ -16,7 +19,7 @@ app.use(bodyParser.urlencoded({ extended: false }))
 // parse application/json
 app.use(bodyParser.json())
 app.use(session({
-    secret: 'azeeyeuoae',
+    secret: process.env.SESSION_SECRET,
     resave: false,
     saveUninitialized: true,
     cookie: { secure: false }
